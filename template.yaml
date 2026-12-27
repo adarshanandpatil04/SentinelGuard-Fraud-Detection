@@ -1,0 +1,17 @@
+# AWS SAM: Lambda (container) + API Gateway + private S3 bucket.  Deploy: python train.py && sam build && sam deploy --guided
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Resources:
+  Models:
+    Type: AWS::S3::Bucket
+  Score:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      MemorySize: 1024
+      Timeout: 30
+      Events:
+        Api:
+          Type: Api
+          Properties: {Path: /score, Method: post, Auth: {ApiKeyRequired: true}}
+    Metadata: {Dockerfile: Dockerfile.lambda, DockerContext: .}

@@ -1,0 +1,8 @@
+# Local stand-ins for AWS. No account needed.
+services:
+  s3:
+    image: motoserver/moto
+    ports: ["5000:5000"]
+  lambda:
+    build: {context: ., dockerfile: Dockerfile.lambda}
+    ports: ["9000:8080"]

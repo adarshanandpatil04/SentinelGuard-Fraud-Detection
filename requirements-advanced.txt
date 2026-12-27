@@ -1,0 +1,5 @@
+optuna
+river
+evidently>=0.7
+torch
+torch_geometric
